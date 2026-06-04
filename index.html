@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoteOnline — Mes notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">✏️ NoteOnline</div>
+    <nav>
+      <a href="#formulaire">Nouvelle note</a>
+      <a href="#mes-notes">Mes notes</a>
+    </nav>
+    <button id="btn-theme" onclick="toggleTheme()">🌙</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Mes <span>notes</span> en ligne</h1>
+    <p>Crée, organise et retrouve toutes tes notes facilement.</p>
+  </section>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="container">
+
+    <!-- FORMULAIRE -->
+    <section id="formulaire" class="section-form">
+      <h2>✍️ Nouvelle note</h2>
+
+      <div class="champ">
+        <label for="titre">Titre</label>
+        <input type="text" id="titre" placeholder="Ex : Cours de Maths">
+      </div>
+
+      <div class="champ">
+        <label for="contenu">Contenu</label>
+        <textarea id="contenu" rows="5" placeholder="Écris ta note ici..."></textarea>
+      </div>
+
+      <div class="champ">
+        <label for="categorie">Catégorie</label>
+        <select id="categorie">
+          <option value="maths">Maths</option>
+          <option value="histoire">Histoire</option>
+          <option value="sciences">Sciences</option>
+          <option value="autre">Autre</option>
+        </select>
+      </div>
+
+      <div class="btnrow">
+        <button id="btn-ajouter" onclick="sauvegarderNote()">➕ Ajouter la note</button>
+        <button id="btn-annuler" onclick="annulerModif()" style="display:none">Annuler</button>
+      </div>
+    </section>
+
+    <!-- RECHERCHE -->
+    <section class="section-recherche">
+      <input type="text" id="recherche" placeholder="🔍 Rechercher une note..." oninput="rechercherNote()">
+    </section>
+
+    <!-- LISTE DES NOTES -->
+    <section id="mes-notes" class="section-notes">
+      <h2>📋 Mes notes</h2>
+
+      <div class="filtres">
+        <button class="filtre-btn actif" onclick="filtrer('tous', this)">Toutes</button>
+        <button class="filtre-btn" onclick="filtrer('maths', this)">📐 Maths</button>
+        <button class="filtre-btn" onclick="filtrer('histoire', this)">📜 Histoire</button>
+        <button class="filtre-btn" onclick="filtrer('sciences', this)">🧪 Sciences</button>
+        <button class="filtre-btn" onclick="filtrer('autre', this)">📁 Autre</button>
+      </div>
+
+      <p id="compteur">0 note(s)</p>
+      <div id="liste-notes"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>✏️ NoteOnline — Mon projet HTML/CSS/JS</p>
+  </footer>
+
+  <div id="notif"></div>
+  <script src="script.js"></script>
+
+</body>
+</html>
